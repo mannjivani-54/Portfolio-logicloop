@@ -2,6 +2,10 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Brain, Code, Cpu, Database } from 'lucide-react';
 
+// Import team images to ensure they are bundled by Vite
+import balaImg from '../assets/bala.jpeg';
+import mannImg from '../assets/mann.jpeg';
+
 const About = () => {
   const stats = [
     { label: 'Years Experience', value: '1+', icon: <Cpu size={20} /> },
@@ -14,13 +18,13 @@ const About = () => {
     {
       name: 'Harsh',
       role: 'AI Engineer',
-      image: '/assets/bala2.jpeg',
+      image: balaImg,
       bio: 'Expert in machine learning, NLP, and computer vision. Harsh focuses on bringing intelligence to every application.'
     },
     {
       name: 'Mann',
       role: 'Full Stack Developer',
-      image: '/assets/mann.jpeg',
+      image: mannImg,
       bio: 'Specialist in modern web architectures. Mann ensures that every system is scalable, secure, and user-friendly.'
     }
   ];
