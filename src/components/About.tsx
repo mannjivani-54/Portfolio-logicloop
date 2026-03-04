@@ -3,11 +3,12 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'motion/react';
+import harshImage from '@/assets/bala2.jpeg'
+import mannImage from '@/assets/mann.jpeg'
+
 import { Brain, Code, Cpu, Database, Users, Sparkles, TrendingUp } from 'lucide-react';
 
 // Team image URLs (Curated Professional Assets)
-const HARSH_IMAGE = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400"; // Harsh (Professional Portrait)
-const MANN_IMAGE = "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400"; // Mann (Professional Portrait)
 
 const About = () => {
   const stats = [
@@ -21,14 +22,14 @@ const About = () => {
     {
       name: 'Harsh',
       role: 'Core AI Engineer',
-      image: HARSH_IMAGE,
+      image: harshImage,
       bio: 'Pioneering machine learning architectures and neural synthesis. Harsh pushes the boundaries of computational intelligence.',
       tags: ['MLOps', 'Neural Nets', 'Python']
     },
     {
       name: 'Mann',
       role: 'Systems Architect',
-      image: MANN_IMAGE,
+      image: mannImage,
       bio: 'Specializing in hyper-performance web ecosystems. Mann ensures every interface is a masterpiece of speed and soul.',
       tags: ['Next.js', 'Rust', 'Cloud Native']
     }
