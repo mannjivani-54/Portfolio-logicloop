@@ -1,3 +1,5 @@
+import { StaticImageData } from 'next/image';
+
 export interface Project {
   id: string;
   title: string;
@@ -5,7 +7,7 @@ export interface Project {
   tech: string[];
   github?: string;
   category: 'AI' | 'Web' | 'SaaS' | 'UI/UX';
-  image: string;
+  image: string | StaticImageData;
 }
 
 export interface Experience {

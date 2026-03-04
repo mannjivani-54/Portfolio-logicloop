@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PROJECTS } from '../constants';
@@ -133,11 +136,11 @@ const Projects = () => {
               >
                 <div className="glass-card overflow-hidden hover:border-primary/50 transition-all duration-500 cursor-pointer h-full flex flex-col">
                   <div className="relative aspect-[4/3] overflow-hidden">
-                    <img 
+                    <Image 
                       src={project.image} 
                       alt={project.title} 
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
                     </div>
@@ -218,12 +221,12 @@ const Projects = () => {
               </button>
 
               <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="aspect-video md:aspect-auto">
-                  <img 
+                <div className="aspect-video md:aspect-auto relative">
+                  <Image 
                     src={selectedProject.image} 
                     alt={selectedProject.title} 
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
+                    fill
+                    className="object-cover"
                   />
                 </div>
                 <div className="p-8 md:p-12">

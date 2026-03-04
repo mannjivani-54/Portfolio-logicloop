@@ -1,4 +1,7 @@
+"use client";
+
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { Brain, Code, Cpu, Database } from 'lucide-react';
 
@@ -49,12 +52,12 @@ const About = () => {
               transition={{ delay: i * 0.2 }}
               className="glass-card p-8 flex flex-col md:flex-row items-center gap-8"
             >
-              <div className="w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 border border-white/10">
-                <img 
+              <div className="w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 border border-white/10 relative">
+                <Image 
                   src={member.image} 
                   alt={member.name} 
-                  className="w-full h-full object-cover  transition-all duration-500"
-                  referrerPolicy="no-referrer"
+                  fill
+                  className="object-cover transition-all duration-500"
                 />
               </div>
               <div>
@@ -110,12 +113,12 @@ const About = () => {
             viewport={{ once: true }}
             className="relative hidden lg:block"
           >
-            <div className="aspect-video rounded-3xl overflow-hidden glass-card p-2">
-              <img 
+            <div className="aspect-video rounded-3xl overflow-hidden glass-card p-2 relative">
+              <Image 
                 src="https://picsum.photos/seed/collaboration/1200/800" 
                 alt="Collaboration" 
-                className="w-full h-full object-cover rounded-2xl opacity-50"
-                referrerPolicy="no-referrer"
+                fill
+                className="object-cover rounded-2xl opacity-50"
               />
             </div>
           </motion.div>

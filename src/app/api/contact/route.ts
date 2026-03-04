@@ -1,16 +1,6 @@
-import express from "express";
-import { createServer as createViteServer } from "vite";
-import path from "path";
-import { fileURLToPath } from "url";
-import nodemailer from "nodemailer";
-import dotenv from "dotenv";
+import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
 
-dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// Lazy transporter initialization
 let transporter: nodemailer.Transporter | null = null;
 
 function getTransporter() {
@@ -34,15 +24,9 @@ function getTransporter() {
   return transporter;
 }
 
-async function startServer() {
-  const app = express();
-  const PORT = 3000;
-
-  app.use(express.json());
-
-  // API routes FIRST
-  app.post("/api/contact", async (req, res) => {
-    const { name, email, subject, message } = req.body;
+export async function POST(request: Request) {
+  try {
+    const { name, email, subject, message } = await request.json();
     
     console.log("Contact form submission received:", { name, email, subject, message });
 
@@ -71,37 +55,17 @@ async function startServer() {
         console.log("Email sent successfully to help.logicloop@gmail.com");
       } catch (error) {
         console.error("Error sending email:", error);
-        // We still return 200 to the client but log the error server-side
-        // Alternatively, you could return a 500 if you want the UI to show an error
       }
     } else {
       console.log("Skipping email send due to missing credentials.");
     }
-    
-    res.status(200).json({ 
+
+    return NextResponse.json({ 
       success: true, 
       message: "Message received successfully! We'll get back to you soon." 
     });
-  });
-
-  // Vite middleware for development
-  if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: "spa",
-    });
-    app.use(vite.middlewares);
-  } else {
-    // Serve static files in production
-    app.use(express.static(path.join(__dirname, "dist")));
-    app.get("*", (req, res) => {
-      res.sendFile(path.join(__dirname, "dist", "index.html"));
-    });
+  } catch (error) {
+    console.error("API error:", error);
+    return NextResponse.json({ success: false, error: "Failed to process request" }, { status: 500 });
   }
-
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  });
 }
-
-startServer();
