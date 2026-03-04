@@ -1,61 +1,92 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-primary: #8b5cf6;
-  --color-secondary: #3b82f6;
-  --color-accent: #10b981;
-  --color-dark: #030712;
-  --color-glass: rgba(17, 24, 39, 0.7);
-  --color-glass-border: rgba(255, 255, 255, 0.1);
+
+  --color-primary: oklch(70% 0.2 260);
+  --color-secondary: oklch(65% 0.25 300);
+  --color-accent: oklch(80% 0.15 160);
+  --color-dark: oklch(15% 0.02 250);
+  --color-darker: oklch(10% 0.02 250);
+  --color-glass: rgba(15, 23, 42, 0.4);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-premium: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+
+  --animate-gradient-flow: gradient-flow 6s ease infinite;
+
+  @keyframes gradient-flow {
+    0% {
+      background-position: 0% 50%
+    }
+
+    50% {
+      background-position: 100% 50%
+    }
+
+    100% {
+      background-position: 0% 50%
+    }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
-  
+
   body {
-    @apply bg-dark text-white font-sans antialiased selection:bg-primary/30 selection:text-white;
+    @apply bg-dark text-white/90 font-sans antialiased selection:bg-primary/40 selection:text-white;
     overflow-x: hidden;
   }
 
-  /* Custom Scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
+
   ::-webkit-scrollbar-track {
-    @apply bg-dark;
+    @apply bg-darker;
   }
+
   ::-webkit-scrollbar-thumb {
-    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-all;
   }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-glass backdrop-blur-xl border border-glass-border rounded-2xl;
+    @apply bg-glass backdrop-blur-2xl border border-glass-border rounded-3xl transition-all duration-500 hover:border-white/20 hover:shadow-premium;
   }
-  
+
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-secondary to-accent animate-gradient-flow bg-[length:200%_200%];
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95;
+    @apply relative px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-2xl font-bold transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-lg shadow-primary/20 overflow-hidden text-white;
+  }
+
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 bg-white/10 opacity-0 transition-opacity duration-300;
+  }
+
+  .btn-primary:hover::after {
+    @apply opacity-100;
   }
 
   .btn-outline {
-    @apply px-6 py-3 border border-white/20 rounded-full font-semibold hover:bg-white/5 transition-all active:scale-95;
+    @apply px-8 py-4 border border-white/10 rounded-2xl font-bold transition-all duration-300 hover:bg-white/5 hover:border-white/20 active:scale-95 text-white/60 hover:text-white;
   }
 }
 
 .bg-grid {
-  background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
-  background-size: 40px 40px;
+  background-image: radial-gradient(circle at 2px 2px, oklch(100% 0 0 / 0.03) 1px, transparent 0);
+  background-size: 48px 48px;
 }
 
 .glow-mesh {
@@ -65,8 +96,9 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  background: 
-    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+  background:
+    radial-gradient(circle at 10% 10%, oklch(70% 0.2 260 / 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, oklch(65% 0.25 300 / 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, oklch(80% 0.15 160 / 0.03) 0%, transparent 60%);
+  background-color: var(--color-dark);
 }

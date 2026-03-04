@@ -1,0 +1,155 @@
+﻿
+> logic-loop-portfolio@1.0.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+node.exe : Error: 
+Cannot apply unknown 
+utility class 
+`animate-gradient-flow`
+At C:\Program Files\nod
+ejs\npm.ps1:29 char:3
++   & $NODE_EXE 
+$NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Error: Cannot   
+  a...-gradient-flo    
+w`:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+    [2m[at 
+onInvalidCandidate (D:\
+Portfolio-logicloop\nod
+e_modules\tailwindcss\d
+ist\lib.js:21:1511)][0
+m
+    [2m[at Ee (D:\Port
+folio-logicloop\node_mo
+dules\tailwindcss\dist\
+lib.js:16:37066)][0m
+    [2m[at D:\Portfoli
+o-logicloop\node_module
+s\tailwindcss\dist\lib.
+js:21:355][0m
+    [2m[at Pr (D:\Port
+folio-logicloop\node_mo
+dules\tailwindcss\dist\
+lib.js:3:1733)][0m
+    [2m[at _ (D:\Portf
+olio-logicloop\node_mod
+ules\tailwindcss\dist\l
+ib.js:3:1377)][0m
+    [2m[at Te (D:\Port
+folio-logicloop\node_mo
+dules\tailwindcss\dist\
+lib.js:21:172)][0m
+    [2m[at pn (D:\Port
+folio-logicloop\node_mo
+dules\tailwindcss\dist\
+lib.js:38:294)][0m
+    [2m[at async dn (D
+:\Portfolio-logicloop\n
+ode_modules\tailwindcss
+\dist\lib.js:38:631)][
+0m
+    [2m[at async Xr (D
+:\Portfolio-logicloop\n
+ode_modules\@tailwindcs
+s\node\dist\index.js:10
+:3417)][0m
+    [2m[at async N (D:
+\Portfolio-logicloop\no
+de_modules\@tailwindcss
+\postcss\dist\index.js:
+10:3979)][0m
+
+> Build error occurred
+Error: Turbopack build 
+failed with 1 errors:
+./src/app/globals.css
+Error evaluating 
+Node.js code
+CssSyntaxError: 
+tailwindcss: D:\Portfol
+io-logicloop\src\app\gl
+obals.css:1:1: Cannot 
+apply unknown utility 
+class 
+`animate-gradient-flow`
+    at Input.error (nod
+e_modules/postcss/lib/i
+nput.js:135:16) [D:\Por
+tfolio-logicloop\.next\
+build\chunks\node_modul
+es_fe693df6._.js:4651:2
+2]
+    at Root.error (node
+_modules/postcss/lib/no
+de.js:146:32) [D:\Portf
+olio-logicloop\.next\bu
+ild\chunks\node_modules
+_fe693df6._.js:928:38]
+    [at Object.Once (D:
+\Portfolio-logicloop\no
+de_modules\@tailwindcss
+\postcss\dist\index.js:
+10:6913)]
+    at async 
+LazyResult.runAsync (no
+de_modules/postcss/lib/
+lazy-result.js:293:11) 
+[D:\Portfolio-logicloop
+\.next\build\chunks\nod
+e_modules_fe693df6._.js
+:6214:21]
+    at async transform 
+(turbopack:///[turbopac
+k-node]/transforms/post
+css.ts:70:34) [D:\Portf
+olio-logicloop\.next\bu
+ild\chunks\[root-of-the
+-server]__51225daf._.js
+:145:36]
+    at async run (turbo
+pack:///[turbopack-node
+]/ipc/evaluate.ts:92:23
+) [D:\Portfolio-logiclo
+op\.next\build\chunks\[
+root-of-the-server]__97
+4941ed._.js:443:31]
+
+Import trace:
+  Client Component 
+Browser:
+    
+./src/app/globals.css 
+[Client Component 
+Browser]
+    
+./src/app/layout.tsx 
+[Server Component]
+
+
+    at async transform 
+(turbopack:///[turbopac
+k-node]/transforms/post
+css.ts:70:34) [D:\Portf
+olio-logicloop\.next\bu
+ild\chunks\[root-of-the
+-server]__51225daf._.js
+:145:36])
+    at async run (turbo
+pack:///[turbopack-node
+]/ipc/evaluate.ts:92:23
+) [D:\Portfolio-logiclo
+op\.next\build\chunks\[
+root-of-the-server]__97
+4941ed._.js:443:31])
